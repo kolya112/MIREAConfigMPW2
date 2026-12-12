@@ -7,7 +7,7 @@ namespace MIREAConfigMPW2
     {
         static void Main(string[] args)
         {
-            if (!InitConfig())
+            if (!InitConfig(Directory.GetCurrentDirectory() + "\\config.ini"))
                 return;
 
             Console.WriteLine("Repository.Source: " + Global.Repository.Source);
@@ -21,12 +21,12 @@ namespace MIREAConfigMPW2
         /// Инициализация конфига
         /// </summary>
         /// <returns>true - если успешно, иначе false</returns>
-        private static bool InitConfig()
+        private static bool InitConfig(string pathToConfig)
         {
-            var iniManager = new HubManager(Directory.GetCurrentDirectory() + "\\config.ini");
-
-            if (File.Exists(Directory.GetCurrentDirectory() + "\\config.ini"))
+            if (File.Exists(pathToConfig))
             {
+                var iniManager = new HubManager(pathToConfig);
+
                 if (iniManager.KeyExists("Repository", "Source")
                     && iniManager.KeyExists("Repository", "TestMode")
                     && iniManager.KeyExists("Package", "Name")
@@ -35,11 +35,10 @@ namespace MIREAConfigMPW2
                 {
                     Global.Repository.Source = iniManager.GetString("Repository", "Source");
 
-                    bool testMode;
-                    if (!bool.TryParse(iniManager.GetString("Repository", "TestMode"), out testMode))
+                    if (!bool.TryParse(iniManager.GetString("Repository", "TestMode"), out bool testMode))
                     { 
                         Console.WriteLine("Ключ TestMode содержит некорректное значение"); 
-                        return false; 
+                        return false;
                     }
                     Global.Repository.TestMode = testMode;
 
