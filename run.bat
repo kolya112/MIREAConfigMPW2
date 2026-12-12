@@ -1,2 +1,2 @@
 @echo off
-MIREAConfigManagment.exe %*
+MIREAConfigMPW2.exe %*
