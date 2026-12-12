@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\MIREAConfigMPW2\MIREAConfigMPW2.csproj" />
+	  <ProjectReference Include="..\..\src\MIREAConfigMPW2\MIREAConfigMPW2.csproj" />
   </ItemGroup>
 
   <ItemGroup>
