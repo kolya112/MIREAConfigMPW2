@@ -10,7 +10,7 @@ namespace MIREAConfigMPW2
         /// <summary>
         /// Инициализация удаленного репозитория
         /// </summary>
-        /// <returns></returns>
+        /// <returns>true, если успешно, иначе false</returns>
         internal async Task<bool> InitRemoteRepository()
         {
             try
@@ -26,6 +26,21 @@ namespace MIREAConfigMPW2
                 Console.Error.WriteLine(ex);
                 return false;
             }
+        }
+
+        /// <summary>
+        /// Инициализация локального репозитория
+        /// </summary>
+        /// <returns>Содержимое APKINDEX или null</returns>
+        internal async Task<string?> InitLocalRepository()
+        {
+            if (!File.Exists(Global.Repository.Source))
+            {
+                Console.Error.WriteLine("Файл с репозиторием не найден");
+                return null;
+            }
+
+            return await File.ReadAllTextAsync(Global.Repository.Source);
         }
 
         /// <summary>
