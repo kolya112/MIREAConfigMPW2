@@ -1,6 +1,6 @@
-﻿using INIManager;
-using System;
+﻿using System;
 using System.Runtime.CompilerServices;
+using INIManager;
 
 [assembly: InternalsVisibleTo("MIREAConfigMPW2.Tests")]
 
@@ -12,6 +12,8 @@ namespace MIREAConfigMPW2
         {
             if (!InitConfig(Directory.GetCurrentDirectory() + "\\config.ini"))
                 return;
+
+
         }
 
         /// <summary>
@@ -23,7 +25,7 @@ namespace MIREAConfigMPW2
         {
             if (!File.Exists(pathToConfig))
             {
-                Console.WriteLine("Файл конфигурации config.ini отсутствует");
+                Console.Error.WriteLine("Файл конфигурации config.ini отсутствует");
                 return false;
             }
 
@@ -31,7 +33,7 @@ namespace MIREAConfigMPW2
 
             if (!HasRequiredKeys(iniManager))
             {
-                Console.WriteLine("Файл конфигурации имеет некорректную структуру");
+                Console.Error.WriteLine("Файл конфигурации имеет некорректную структуру");
                 return false;
             }
 
@@ -39,7 +41,7 @@ namespace MIREAConfigMPW2
 
             if (!bool.TryParse(iniManager.GetString("Repository", "TestMode"), out bool testMode))
             {
-                Console.WriteLine("Ключ TestMode содержит некорректное значение");
+                Console.Error.WriteLine("Ключ TestMode содержит некорректное значение");
                 return false;
             }
 
