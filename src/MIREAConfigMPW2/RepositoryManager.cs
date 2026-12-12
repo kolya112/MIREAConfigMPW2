@@ -17,7 +17,8 @@ namespace MIREAConfigMPW2
             {
                 using var http = new HttpClient();
                 await using var fileStream = File.Create(Directory.GetCurrentDirectory() + "\\APKINDEX.tar.gz.cache");
-                await using var httpStream = await http.GetStreamAsync(Global.Repository.Source.TrimEnd('/') + "/APKINDEX.tar.gz");
+                await using var httpStream = 
+                    await http.GetStreamAsync(Global.Repository.Source.TrimEnd('/') + "/APKINDEX.tar.gz");
                 await httpStream.CopyToAsync(fileStream);
                 return true;
             }
