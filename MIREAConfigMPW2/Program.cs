@@ -1,5 +1,8 @@
-﻿using System;
-using INIManager;
+﻿using INIManager;
+using System;
+using System.Runtime.CompilerServices;
+
+[assembly: InternalsVisibleTo("MIREAConfigMPW2.Tests")]
 
 namespace MIREAConfigMPW2
 {
@@ -21,7 +24,7 @@ namespace MIREAConfigMPW2
         /// Инициализация конфига
         /// </summary>
         /// <returns>true - если успешно, иначе false</returns>
-        private static bool InitConfig(string pathToConfig)
+        internal static bool InitConfig(string pathToConfig)
         {
             if (File.Exists(pathToConfig))
             {
