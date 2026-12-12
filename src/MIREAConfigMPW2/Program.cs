@@ -12,12 +12,6 @@ namespace MIREAConfigMPW2
         {
             if (!InitConfig(Directory.GetCurrentDirectory() + "\\config.ini"))
                 return;
-
-            Console.WriteLine("Repository.Source: " + Global.Repository.Source);
-            Console.WriteLine("Repository.TestMode: " + Global.Repository.TestMode);
-            Console.WriteLine("Package.Name: " + Global.Package.Name);
-            Console.WriteLine("Package.Version: " + Global.Package.Version);
-            Console.WriteLine("Output.GraphPath: " + Global.GraphPath);
         }
 
         /// <summary>

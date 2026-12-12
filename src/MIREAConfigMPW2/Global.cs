@@ -1,4 +1,5 @@
 ﻿using System;
+using MIREAConfigMPW2.Models;
 
 namespace MIREAConfigMPW2
 {
@@ -34,5 +35,10 @@ namespace MIREAConfigMPW2
         /// Название файла с изображением графа
         /// </summary>
         internal static string GraphPath { get; set; } = "";
+
+        /// <summary>
+        /// Список всех пакетов из репозитория
+        /// </summary>
+        internal static List<PackageModel> Packages { get; set; } = new();
     }
 }
