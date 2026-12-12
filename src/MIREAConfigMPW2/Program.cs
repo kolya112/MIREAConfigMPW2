@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Runtime.CompilerServices;
 using INIManager;
+using MIREAConfigMPW2.Models;
 
 [assembly: InternalsVisibleTo("MIREAConfigMPW2.Tests")]
 
@@ -8,12 +9,40 @@ namespace MIREAConfigMPW2
 {
     internal class Program
     {
-        static void Main(string[] args)
+        static async Task Main(string[] args)
         {
             if (!InitConfig(Directory.GetCurrentDirectory() + "\\config.ini"))
                 return;
 
+            string apkIndexContent;
+            if (Global.Repository.TestMode)
+            {
+                string? testContent = await RepositoryManager.InitLocalRepository();
+                if (testContent != null)
+                    apkIndexContent = testContent;
+                else return;
+            }
+            else
+            {
+                if (!await RepositoryManager.InitRemoteRepository()) return;
 
+                string? testContent = await RepositoryManager.DecompressArchive();
+                if (testContent != null)
+                    apkIndexContent = testContent;
+                else return;
+            }
+
+            RepositoryManager.ParsePackages(apkIndexContent);
+
+            PackageModel? userPickedPackage = Global.Packages
+                .Where(x => x.Name == Global.Package.Name && x.Version == Global.Package.Version).FirstOrDefault();
+            if (userPickedPackage == null)
+            {
+                Console.Error.WriteLine("Пакета с указанным названием и версией не существует");
+                return;
+            }
+
+            Console.WriteLine("Прямые зависимости: " + string.Join(',', userPickedPackage.Dependencies));
         }
 
         /// <summary>

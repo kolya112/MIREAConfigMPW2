@@ -11,7 +11,7 @@ namespace MIREAConfigMPW2
         /// Инициализация удаленного репозитория
         /// </summary>
         /// <returns>true, если успешно, иначе false</returns>
-        internal async Task<bool> InitRemoteRepository()
+        internal static async Task<bool> InitRemoteRepository()
         {
             try
             {
@@ -32,7 +32,7 @@ namespace MIREAConfigMPW2
         /// Инициализация локального репозитория
         /// </summary>
         /// <returns>Содержимое APKINDEX или null</returns>
-        internal async Task<string?> InitLocalRepository()
+        internal static async Task<string?> InitLocalRepository()
         {
             if (!File.Exists(Global.Repository.Source))
             {
@@ -64,6 +64,7 @@ namespace MIREAConfigMPW2
                     return await entryReader.ReadToEndAsync();
                 }
 
+                Console.Error.WriteLine("Файл APKINDEX в удаленном архиве не обнаружен или он не имеет данных");
                 return null;
             }
             catch (Exception ex)
