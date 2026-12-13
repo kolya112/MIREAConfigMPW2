@@ -42,7 +42,7 @@ namespace MIREAConfigMPW2
                 return;
             }
 
-            Console.WriteLine("Прямые зависимости: " + string.Join(',', userPickedPackage.Dependencies));
+            GraphManager.Traversal(userPickedPackage);
         }
 
         /// <summary>

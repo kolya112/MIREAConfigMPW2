@@ -18,6 +18,8 @@ namespace MIREAConfigMPW2.Models
         /// Прямые зависимости пакета
         /// </summary>
         internal List<string> Dependencies { get; init; } = new();
+
+        internal List<PackageModel> ResolvedDependencies { get; } = new();
         
         /// <summary>
         /// Объекты, которые представляет пакет
