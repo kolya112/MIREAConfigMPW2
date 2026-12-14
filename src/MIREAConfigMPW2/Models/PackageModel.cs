@@ -25,5 +25,7 @@ namespace MIREAConfigMPW2.Models
         /// Объекты, которые представляет пакет
         /// </summary>
         internal List<string> Provides { get; init; } = new();
+
+        internal List<PackageModel> ResolvedProvides { get; } = new();
     }
 }
