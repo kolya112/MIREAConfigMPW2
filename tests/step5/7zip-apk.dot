@@ -1,0 +1,10 @@
+digraph "apkindex" {
+  rankdir=LR;
+  node [shape=box];
+  "7zip-24.09-r0" -> "musl-1.2.5-r13"[arrowhead=inv,label="so:libc.musl-x86_64.so.1",];
+  "libgcc-14.2.0-r6" -> "musl-1.2.5-r13"[arrowhead=inv,label="so:libc.musl-x86_64.so.1",];
+  "7zip-24.09-r0" -> "libgcc-14.2.0-r6"[arrowhead=inv,label="so:libgcc_s.so.1",];
+  "libstdc++-14.2.0-r6" -> "musl-1.2.5-r13"[arrowhead=inv,label="so:libc.musl-x86_64.so.1",];
+  "libstdc++-14.2.0-r6" -> "libgcc-14.2.0-r6"[arrowhead=inv,label="so:libgcc_s.so.1",];
+  "7zip-24.09-r0" -> "libstdc++-14.2.0-r6"[arrowhead=inv,label="so:libstdc++.so.6",];
+}

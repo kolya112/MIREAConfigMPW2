@@ -5,9 +5,9 @@ namespace MIREAConfigMPW2
 {
     internal class GraphManager
     {
-        internal static void Traversal(PackageModel root)
+        internal static List<PackageModel> Traversal(PackageModel root)
         {
-            Walk(root, ResolveDependencies);
+            return Walk(root, ResolveDependencies);
         }
 
         internal static List<PackageModel> BackTraversal(PackageModel root, List<PackageModel> packages)

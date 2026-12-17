@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="INIManager" Version="2.0.0" />
+    <PackageReference Include="Rubjerg.Graphviz" Version="3.0.5" />
   </ItemGroup>
 
   <ItemGroup>

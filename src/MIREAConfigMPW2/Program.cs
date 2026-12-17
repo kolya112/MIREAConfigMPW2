@@ -42,21 +42,22 @@ namespace MIREAConfigMPW2
                 return;
             }
 
-            PrintDependents(userPickedPackage);
+            SaveDependencyGraph(userPickedPackage);
         }
 
-        private static void PrintDependents(PackageModel package)
+        private static void SaveDependencyGraph(PackageModel package)
         {
-            List<PackageModel> dependents = GraphManager.BackTraversal(package, Global.Packages);
-            if (!dependents.Any())
+            try
             {
-                Console.WriteLine($"У пакета {package.Name} нет обратных зависимостей");
-                return;
+                List<PackageModel> packages = GraphManager.Traversal(package);
+                GraphVisualizer.SaveGraph(packages, Global.GraphPath);
+                Console.WriteLine($"Граф зависимостей сохранен в {Global.GraphPath}");
             }
-
-            Console.WriteLine($"Обратные зависимости пакета {package.Name}:");
-            foreach (PackageModel dependent in dependents)
-                Console.WriteLine($"{dependent.Name} {dependent.Version}");
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Не удалось сохранить граф зависимостей: {ex.Message}");
+                Environment.ExitCode = 1;
+            }
         }
 
         /// <summary>

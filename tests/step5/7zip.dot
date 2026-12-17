@@ -1,0 +1,9 @@
+strict digraph Dependencies {
+	node [label="\N"];
+	"7zip 24.09-r0" -> "musl 1.2.5-r13";
+	"7zip 24.09-r0" -> "libgcc 14.2.0-r6";
+	"7zip 24.09-r0" -> "libstdc++ 14.2.0-r6";
+	"libgcc 14.2.0-r6" -> "musl 1.2.5-r13";
+	"libstdc++ 14.2.0-r6" -> "musl 1.2.5-r13";
+	"libstdc++ 14.2.0-r6" -> "libgcc 14.2.0-r6";
+}

@@ -1,0 +1,4 @@
+strict digraph Dependencies {
+	node [label="\N"];
+	"busybox 1.37.0-r24" -> "musl 1.2.5-r13";
+}
