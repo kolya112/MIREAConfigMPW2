@@ -7,86 +7,76 @@ namespace MIREAConfigMPW2
     {
         internal static void Traversal(PackageModel root)
         {
-            HashSet<PackageModel> visitedPackages = new();
+            Walk(root, ResolveDependencies);
+        }
 
+        internal static List<PackageModel> BackTraversal(PackageModel root, List<PackageModel> packages)
+        {
+            BuildReverseDependencies(packages);
+            List<PackageModel> dependents = Walk(root, package => package.Dependents);
+            dependents.Remove(root);
+            return dependents;
+        }
+
+        private static List<PackageModel> Walk(
+            PackageModel root, Func<PackageModel, List<PackageModel>> getNeighbors)
+        {
+            HashSet<PackageModel> visitedPackages = new();
+            List<PackageModel> visitedInOrder = new();
             Stack<PackageModel> packagesStack = new();
             packagesStack.Push(root);
-            while (packagesStack.Count > 0)
+
+            while (packagesStack.TryPop(out PackageModel? currentPackage))
             {
-                PackageModel currentPackage = packagesStack.Pop();
                 if (!visitedPackages.Add(currentPackage))
                     continue;
 
-                foreach (string dep in currentPackage.Dependencies)
-                {
-                    PackageModel? depPackage = Global.Packages.Find(x => x.Name == dep);
-                    if (depPackage == null)
-                    {
-                        depPackage = Global.Packages.Find(x => x.Provides.Any(provided =>
-                            provided == dep || provided.StartsWith(dep + "=", StringComparison.Ordinal)));
-                        if (depPackage == null)
-                        {
-                            Console.WriteLine($"Для зависимости {dep} пакета {currentPackage.Name} не найден пакет");
-                            continue;
-                        }
-                    }
+                visitedInOrder.Add(currentPackage);
+                foreach (PackageModel package in getNeighbors(currentPackage))
+                    packagesStack.Push(package);
+            }
 
-                    currentPackage.ResolvedDependencies.Add(depPackage);
-                    packagesStack.Push(depPackage);
+            return visitedInOrder;
+        }
+
+        private static List<PackageModel> ResolveDependencies(PackageModel package)
+        {
+            package.ResolvedDependencies.Clear();
+            foreach (string dep in package.Dependencies)
+            {
+                PackageModel? depPackage = FindDependency(dep, Global.Packages);
+                if (depPackage == null)
+                {
+                    Console.WriteLine($"Для зависимости {dep} пакета {package.Name} не найден пакет");
+                    continue;
+                }
+
+                package.ResolvedDependencies.Add(depPackage);
+            }
+
+            return package.ResolvedDependencies;
+        }
+
+        private static void BuildReverseDependencies(List<PackageModel> packages)
+        {
+            foreach (PackageModel package in packages)
+                package.Dependents.Clear();
+
+            foreach (PackageModel package in packages)
+            {
+                foreach (string dep in package.Dependencies)
+                {
+                    PackageModel? depPackage = FindDependency(dep, packages);
+                    depPackage?.Dependents.Add(package);
                 }
             }
         }
 
-        internal static void BackTraversal(PackageModel root)
+        private static PackageModel? FindDependency(string dep, List<PackageModel> packages)
         {
-            HashSet<PackageModel> visitedPackages = new();
-
-            foreach (PackageModel package in Global.Packages)
-            {
-                foreach (string dep in package.Dependencies)
-                {
-                    PackageModel? depPackage = Global.Packages.Find(x => x.Name == dep);
-                    if (depPackage == null)
-                    {
-                        depPackage = Global.Packages.Find(x => x.Provides.Any(provided =>
-                            provided == dep || provided.StartsWith(dep + "=", StringComparison.Ordinal)));
-                        if (depPackage == null)
-                        {
-                            Console.WriteLine($"Для зависимости {dep} пакета {package.Name} не найден пакет");
-                            continue;
-                        }
-                    }
-
-                    depPackage.ResolvedProvides.Add(package);
-                }
-            }
-
-            Stack<PackageModel> packagesStack = new();
-            packagesStack.Push(root);
-            while (packagesStack.Count > 0)
-            {
-                PackageModel currentPackage = packagesStack.Pop();
-                if (!visitedPackages.Add(currentPackage))
-                    continue;
-
-                foreach (string dep in currentPackage.Dependencies)
-                {
-                    PackageModel? depPackage = Global.Packages.Find(x => x.Name == dep);
-                    if (depPackage == null)
-                    {
-                        depPackage = Global.Packages.Find(x => x.Provides.Any(provided =>
-                            provided == dep || provided.StartsWith(dep + "=", StringComparison.Ordinal)));
-                        if (depPackage == null)
-                        {
-                            Console.WriteLine($"Для зависимости {dep} пакета {currentPackage.Name} не найден пакет");
-                            continue;
-                        }
-                    }
-
-                    depPackage.ResolvedProvides.Add(currentPackage);
-                    packagesStack.Push(depPackage);
-                }
-            }
+            return packages.Find(package => package.Name == dep)
+                ?? packages.Find(package => package.Provides.Any(provided =>
+                    provided == dep || provided.StartsWith(dep + "=", StringComparison.Ordinal)));
         }
     }
 }

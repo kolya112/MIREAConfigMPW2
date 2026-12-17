@@ -42,7 +42,21 @@ namespace MIREAConfigMPW2
                 return;
             }
 
-            GraphManager.Traversal(userPickedPackage);
+            PrintDependents(userPickedPackage);
+        }
+
+        private static void PrintDependents(PackageModel package)
+        {
+            List<PackageModel> dependents = GraphManager.BackTraversal(package, Global.Packages);
+            if (!dependents.Any())
+            {
+                Console.WriteLine($"У пакета {package.Name} нет обратных зависимостей");
+                return;
+            }
+
+            Console.WriteLine($"Обратные зависимости пакета {package.Name}:");
+            foreach (PackageModel dependent in dependents)
+                Console.WriteLine($"{dependent.Name} {dependent.Version}");
         }
 
         /// <summary>
